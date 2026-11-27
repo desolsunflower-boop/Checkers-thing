@@ -36,7 +36,14 @@ module checkers (
             assign board_flattened[(g*3) +: 3] = board[g];
         end
     endgenerate
-
+    //botones filtrados (sin rebotes)
+    wire p_up, p_down, p_left; p_right, p_select;
+    
+    btn_debounce db_up (.clk(clk_25mhz), .rst(rst), .btn_in(btn_up),  .pulse_out(p_up))
+                        btn_debounce db_down (.clk(clk_25mhz), .rst(rst), .btn_in(btn_down), .pulse_out(p_down))
+                                              btn_debounce db_left (.clk(clk_25mhz), .rst(rst), btn_in(btn_left), .pulse_out(p_left))
+    btn_debounce db_right (.clk(clk_25mhz), .rst(rst), btn_in(btn_right), .pulse_out(p_right))
+    btn_debounce db_select (.clk(clk_25mhz), .rst(rst), btn_in(btn_select)); 
     reg [2:0] cursor_x; // 0- 7
     reg [2:0] cursor_y; // 0-7
     wire [5:0] cursor_index = {cursor_y, cursor_x}; // (cursor_y * 8) + cursor_x
